@@ -1,0 +1,82 @@
+//STEVEN OUMA_S18/08069/22
+   #include <iostream>
+#include <string>
+using namespace std;
+
+// PART A: Class Design
+class BankAccount {
+private:
+    int accountNumber;
+    string accountHolder;
+    double balance;
+
+public:
+
+    // PART B: Constructor
+    BankAccount(int accNo, string accHolder, double bal) {
+        accountNumber = accNo;
+        accountHolder = accHolder;
+        balance = bal;
+    }
+
+    // PART C: Member Functions
+
+    // Deposit function
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            cout << "Deposit: " << amount << endl;
+            cout << "New Balance: " << balance << endl;
+        } else {
+            cout << "Invalid deposit amount!" << endl;
+        }
+    }
+
+    // Withdraw function
+    void withdraw(double amount) {
+        if (amount > balance) {
+            cout << "Insufficient funds!" << endl;
+        } 
+        else if (amount <= 0) {
+            cout << "Invalid withdrawal amount!" << endl;
+        }
+        else {
+            balance -= amount;
+            cout << "Withdrawal: " << amount << endl;
+            cout << "New Balance: " << balance << endl;
+        }
+    }
+
+    // Display account details
+    void displayAccount() {
+        cout << "\nAccount Number: " << accountNumber << endl;
+        cout << "Account Holder: " << accountHolder << endl;
+        cout << "Balance: " << balance << endl;
+    }
+};
+
+
+// PART D: Main Function
+int main() {
+
+    // Create at least 2 BankAccount objects
+    BankAccount acc1(101, "John", 5000);
+    BankAccount acc2(102, "Mary", 8000);
+
+    // Display initial details
+    acc1.displayAccount();
+    acc2.displayAccount();
+
+    cout << "\n--- Transactions for Account 1 ---\n";
+
+    // Perform one deposit
+    acc1.deposit(1000);
+
+    // Perform one withdrawal
+    acc1.withdraw(2000);
+
+    // Display updated account information
+    acc1.displayAccount();
+
+    return 0;
+}
